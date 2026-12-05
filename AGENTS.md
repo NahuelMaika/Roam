@@ -22,6 +22,7 @@ npx eas-cli@latest <cmd>    # EAS builds, submits, and updates (use instead of b
 - Routes live in `src/app/`: every file is a screen and `_layout.tsx` files define navigators. API routes are `src/app/api/*+api.ts`. Keep components, hooks, and utils outside `src/app/`.
 - `ios/` and `android/` are generated. Never create or edit them by hand; configure native behavior in `app.json` and config plugins.
 - Expo Go only includes its bundled native modules. After adding a library with native code, switch to a development build (`npx expo run:ios`).
+- Styling is NativeWind v5 (pre-release; `nativewind` and `react-native-css` pinned exact as a pair) on Tailwind v4, via `className`. Tokens live in `@theme` in `src/global.css`, not a `tailwind.config.js`. Keep the `lightningcss` override in `package.json`. Restart with `npx expo start --clear` after CSS or Metro config changes. Docs: https://www.nativewind.dev/v5 (the root `llms-full.txt` is v4).
 
 ## Who owns what
 

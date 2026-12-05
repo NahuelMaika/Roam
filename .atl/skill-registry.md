@@ -4,6 +4,8 @@
 
 ## Sources scanned
 
+- .claude\skills
+- .agents\skills
 - C:\Users\nahu_\.agents\skills
 - C:\Users\nahu_\.config\opencode\skills
 - C:\Users\nahu_\.claude\skills
@@ -28,6 +30,11 @@
 | `comment-writer` | Write warm, direct collaboration comments. Trigger: PR feedback, issue replies, reviews, Slack messages, or GitHub comments. | user | `C:\Users\nahu_\.config\opencode\skills\comment-writer\SKILL.md` |
 | `context7-mcp` | This skill should be used when the user asks about libraries, frameworks, API references, or needs code examples. Activates for setup questions, code generation involving libraries, or mentions of specific frameworks like React, Vue, Next.js, Prisma, Supabase, etc. | user | `C:\Users\nahu_\.cursor\skills\context7-mcp\SKILL.md` |
 | `create-agentsmd` | Prompt for generating an AGENTS.md file for a repository | user | `C:\Users\nahu_\.agents\skills\create-agentsmd\SKILL.md` |
+| `expo-animation` | Build animations in React Native and Expo, making the decisions in the order that determines whether they feel right — should it animate, which thread it runs on, which properties, spring or timing, how the gesture hands off, how it degrades. Writes the implementation with Reanimated, Gesture Handler, Expo Router and expo-haptics. Use when animating anything in an Expo app, adding gestures, sheets, screen transitions, press feedback or haptics, or fixing motion that stutters on device. For web animation use `animate`. | project | `D:\nahu_\Escritorio\My_Projects\roam\.claude\skills\expo-animation\SKILL.md` |
+| `expo-data-fetching` | Implement or debug data fetching in Expo apps. Use for fetch API calls, React Query, SWR, authenticated requests, caching, retries, offline support, loading and error states, or Expo Router data loaders (useLoaderData). | project | `D:\nahu_\Escritorio\My_Projects\roam\.claude\skills\expo-data-fetching\SKILL.md` |
+| `expo-design-system` | Create or extend an Expo app's theme, design tokens, and reusable component conventions. Use for inconsistent styling, generic or AI-generated screens, component libraries, or audits of hardcoded colors, spacing, and fonts. Works with existing NativeWind, Tamagui, Restyle, and Unistyles systems. For platform styling and native controls, use expo-native-ui; for new app folder layouts, use expo-project-structure. | project | `D:\nahu_\Escritorio\My_Projects\roam\.claude\skills\expo-design-system\SKILL.md` |
+| `expo-project-structure` | Folder structure for a new Expo app. Use when scaffolding or laying out a new Expo project with Expo Router, or deciding where a file should live in one. For new projects only — never restructure an existing app to match. | project | `D:\nahu_\Escritorio\My_Projects\roam\.claude\skills\expo-project-structure\SKILL.md` |
+| `expo-router` | Navigation and routing for Expo Router. Covers file-based routes, groups and dynamic routes, folder organization, Link with previews and context menus, native Stack, page titles, modals and form sheets, NativeTabs, headers and toolbars, and header search bars. | project | `D:\nahu_\Escritorio\My_Projects\roam\.claude\skills\expo-router\SKILL.md` |
 | `find-skills` | Helps users discover and install agent skills when they ask questions like "how do I do X", "find a skill for X", "is there a skill that can...", or express interest in extending capabilities. This skill should be used when the user is looking for functionality that might exist as an installable skill. | user | `C:\Users\nahu_\.agents\skills\find-skills\SKILL.md` |
 | `frontend-design` | Guidance for distinctive, intentional visual design when building new UI or reshaping an existing one. Helps with aesthetic direction, typography, and making choices that don't read as templated defaults. | user | `C:\Users\nahu_\.agents\skills\frontend-design\SKILL.md` |
 | `go-testing` | Trigger: Go tests, go test coverage, Bubbletea teatest, golden files. Apply focused Go testing patterns. | user | `C:\Users\nahu_\.agents\skills\go-testing\SKILL.md` |
