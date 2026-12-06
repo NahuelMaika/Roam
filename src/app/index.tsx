@@ -1,11 +1,18 @@
-import { Text, View } from "react-native";
+import { Link } from "expo-router";
+import { View } from "react-native";
+
+import { Button, Text, Wordmark } from "@/components/ui";
 
 export default function Index() {
   return (
-    <View className="flex-1 items-center justify-center bg-white dark:bg-neutral-900">
-      <Text className="text-xl font-bold text-blue-500 dark:text-blue-300">
-        Edit src/app/index.tsx to edit this screen.
+    <View className="flex-1 justify-center gap-6 bg-canvas px-5">
+      <Wordmark />
+      <Text variant="body" tone="muted">
+        Find unforgettable stays for every kind of trip.
       </Text>
+      <Link href="/design-system" asChild>
+        <Button title="Open design system" />
+      </Link>
     </View>
   );
 }

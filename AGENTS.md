@@ -24,6 +24,16 @@ npx eas-cli@latest <cmd>    # EAS builds, submits, and updates (use instead of b
 - Expo Go only includes its bundled native modules. After adding a library with native code, switch to a development build (`npx expo run:ios`).
 - Styling is NativeWind v5 (pre-release; `nativewind` and `react-native-css` pinned exact as a pair) on Tailwind v4, via `className`. Tokens live in `@theme` in `src/global.css`, not a `tailwind.config.js`. Keep the `lightningcss` override in `package.json`. Restart with `npx expo start --clear` after CSS or Metro config changes. Docs: https://www.nativewind.dev/v5 (the root `llms-full.txt` is v4).
 
+## Design system
+
+- Tokens (colors, `text-*` ramp, `--spacing: 4px`, radius, shadows) live only in `@theme` in `src/global.css`. The default Tailwind palette is removed. Dark mode follows the system: semantic colors switch in the `:root { @media (prefers-color-scheme: dark) }` block, so screens never write `dark:`. There is no manual theme toggle. Native headers follow the same system scheme through `ThemeProvider` in `src/app/_layout.tsx`.
+- `--text-*--line-height` tokens are unitless ratios (`calc(24 / 16)`), never px: react-native-css multiplies line height by the font size, so `24px` renders as 384pt.
+- Never hardcode colors, font sizes, or weights in components or screens. A new value becomes a token first.
+- Font is Plus Jakarta Sans, loaded with `useFonts` in `src/app/_layout.tsx`. Each weight is its own family (`font-sans-regular|medium|semibold|bold|extrabold`); never `font-bold` or `fontWeight`. Text goes through `Text` (`variant` + `tone`).
+- Icons are `lucide-react-native` through `src/components/ui/icon.tsx`, colored with `text-*` / `fill-*`. Native props take theme colors through NativeWind mappings (`track-on-*`, `thumb-*`, `placeholder:text-*`, ActivityIndicator `text-*`), not JS color values.
+- Shared UI lives in `src/components/ui/` (import from `@/components/ui`). Screens compose these and pass `className` for layout only; a new look is a new variant, not a caller override. Components are presentational: navigation adapters (e.g. `GlassTabBar` in `Tabs` `tabBar`) live with the navigator.
+- `src/app/design-system.tsx` is the visual reference; update it when a component changes.
+
 ## Who owns what
 
 Each tool has one job. Ask before moving a responsibility to a different tool.
